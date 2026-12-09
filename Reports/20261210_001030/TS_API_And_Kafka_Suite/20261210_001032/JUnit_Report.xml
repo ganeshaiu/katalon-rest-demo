@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="TS_API_And_Kafka_Suite" time="17.241" tests="5" passed="5" failures="0" errors="0" incompleted="0" skipped="0">
+   <testsuite name="TS_API_And_Kafka_Suite" tests="5" passed="5" failures="0" errors="0" incompleted="0" skipped="0" time="17.241" timestamp="2026-12-09T17:10:34.859Z" hostname="ganesha.ihya - macbookair" id="Test Suites/TS_API_And_Kafka_Suite" status="PASSED">
+      <properties>
+         <property name="deviceName" value=""/>
+         <property name="devicePlatform"/>
+         <property name="logFolder" value="/Users/ganesha.ihya/git/katalon-rest-demo/Reports/20261210_001030/TS_API_And_Kafka_Suite/20261210_001032"/>
+         <property name="logFiles" value="/Users/ganesha.ihya/git/katalon-rest-demo/Reports/20261210_001030/TS_API_And_Kafka_Suite/20261210_001032/execution0.log, /Users/ganesha.ihya/git/katalon-rest-demo/Reports/20261210_001030/TS_API_And_Kafka_Suite/20261210_001032/console0.log"/>
+         <property name="attachments" value=""/>
+         <property name="executionBindingVariables" value="[]"/>
+         <property name="hostName" value="ganesha.ihya - macbookair"/>
+         <property name="os" value="Mac OS X 64bit"/>
+         <property name="katalonVersion" value="11.8.0"/>
+         <property name="userFullName" value="Ganesha Ihya Ulumudin"/>
+         <property name="hostAddress" value="192.168.50.151"/>
+         <property name="projectName" value="katalon-rest-kafka-demo"/>
+      </properties>
+      <testcase name="Test Cases/TC01_REST_Check_By_SKU" time="0.688" classname="Test Cases/TC01_REST_Check_By_SKU" status="PASSED" tag="api,rest,sku">
+         <system-out><![CDATA[10-12-2026T00:10:34 - [TEST_CASE][PASSED] - Test Cases/TC01_REST_Check_By_SKU: Test Cases/TC01_REST_Check_By_SKU
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - targetSku = "SKU-ULTRA-001": null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - groceryList = findTestData("Data Files/API_Test_Data"): null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - row = ((1..groceryList.getRowNumbers()).find({ -> ... })) ? (1..groceryList.getRowNumbers()).find({ -> ... }) : 0: null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - assert row > 0: null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - name = groceryList.getValue("name", row): null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - category = groceryList.getValue("category", row): null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - status = groceryList.getValue("status", row): null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - unitPrice = groceryList.getValue("unitPrice", row): null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - quantity = groceryList.getValue("quantity", row): null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - unit = groceryList.getValue("unit", row): null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - postResponse = sendRequest(findTestObject("Object Repository/REST_API/POST_Create_Object", ["baseUrl":BASE_API_URL, "sku":targetSku, "name":name, "category":category, "status":status, "unitPrice":unitPrice, "quantity":quantity, ... ])): Send request successfully
+
+10-12-2026T00:10:35 - [MESSAGE][INFO] - HAR: /Users/ganesha.ihya/git/katalon-rest-demo/Reports/20261210_001030/TS_API_And_Kafka_Suite/20261210_001032/requests/main/POST_Create_Object_0.har
+
+10-12-2026T00:10:35 - [MESSAGE][INFO] - cURL Command:
+curl \
+  --location \
+  --request POST \
+  --data '{"name":"Susu Ultra UHT Full Cream","data":{"sku":"SKU-ULTRA-001","category":"Dairy","status":"AVAILABLE","unit_price":19500,"quantity":2,"unit":"1 Liter"}}' \
+  --header 'Content-Type: application/json' \
+  --header 'Accept: application/json' \
+  'http://localhost:8080/objects'
+
+10-12-2026T00:10:35 - [MESSAGE][PASSED] - Send request successfully
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - verifyResponseStatusCode(postResponse, 200): Verify response status code successfully
+
+10-12-2026T00:10:35 - [MESSAGE][PASSED] - Verify response status code successfully
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - itemId = getElementPropertyValue(postResponse, "id"): null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - getResponse = sendRequest(findTestObject("Object Repository/REST_API/GET_Object_By_Id", ["baseUrl":BASE_API_URL, "objectId":itemId, "sku":targetSku, "status":status, "category":URLEncoder.encode(category, "UTF-8"), ... ])): Send request successfully
+
+10-12-2026T00:10:35 - [MESSAGE][INFO] - HAR: /Users/ganesha.ihya/git/katalon-rest-demo/Reports/20261210_001030/TS_API_And_Kafka_Suite/20261210_001032/requests/main/GET_Object_By_Id_1.har
+
+10-12-2026T00:10:35 - [MESSAGE][INFO] - cURL Command:
+curl \
+  --location \
+  --header 'Accept: application/json' \
+  'http://localhost:8080/objects/abdec63a6293?sku=SKU-ULTRA-001&status=AVAILABLE&category=Dairy&minPrice=19500&maxPrice=19500'
+
+10-12-2026T00:10:35 - [MESSAGE][PASSED] - Send request successfully
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - verifyResponseStatusCode(getResponse, 200): Verify response status code successfully
+
+10-12-2026T00:10:35 - [MESSAGE][PASSED] - Verify response status code successfully
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - verifyElementPropertyValue(getResponse, "data.sku", targetSku): Verify element property value successfully
+
+10-12-2026T00:10:35 - [MESSAGE][PASSED] - Verify element property value successfully
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - verifyElementPropertyValue(getResponse, "name", name): Verify element property value successfully
+
+10-12-2026T00:10:35 - [MESSAGE][PASSED] - Verify element property value successfully
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - deleteResponse = sendRequest(findTestObject("Object Repository/REST_API/DELETE_Object_By_Id", ["baseUrl":BASE_API_URL, "objectId":itemId])): Send request successfully
+
+10-12-2026T00:10:35 - [MESSAGE][INFO] - HAR: /Users/ganesha.ihya/git/katalon-rest-demo/Reports/20261210_001030/TS_API_And_Kafka_Suite/20261210_001032/requests/main/DELETE_Object_By_Id_2.har
+
+10-12-2026T00:10:35 - [MESSAGE][INFO] - cURL Command:
+curl \
+  --location \
+  --request DELETE \
+  --header 'Accept: application/json' \
+  'http://localhost:8080/objects/abdec63a6293'
+
+10-12-2026T00:10:35 - [MESSAGE][PASSED] - Send request successfully
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - verifyResponseStatusCode(deleteResponse, 200): Verify response status code successfully
+
+10-12-2026T00:10:35 - [MESSAGE][PASSED] - Verify response status code successfully]]></system-out>
+         <system-err><![CDATA[]]></system-err>
+      </testcase>
+      <testcase name="Test Cases/TC02_REST_Check_By_Status" time="0.123" classname="Test Cases/TC02_REST_Check_By_Status" status="PASSED" tag="api,rest,status">
+         <system-out><![CDATA[10-12-2026T00:10:35 - [TEST_CASE][PASSED] - Test Cases/TC02_REST_Check_By_Status: Test Cases/TC02_REST_Check_By_Status
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - targetStatus = "LOW_STOCK": null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - groceryList = findTestData("Data Files/API_Test_Data"): null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - row = ((1..groceryList.getRowNumbers()).find({ -> ... })) ? (1..groceryList.getRowNumbers()).find({ -> ... }) : 0: null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - assert row > 0: null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - sku = groceryList.getValue("sku", row): null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - name = groceryList.getValue("name", row): null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - category = groceryList.getValue("category", row): null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - unitPrice = groceryList.getValue("unitPrice", row): null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - quantity = groceryList.getValue("quantity", row): null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - unit = groceryList.getValue("unit", row): null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - postResponse = sendRequest(findTestObject("Object Repository/REST_API/POST_Create_Object", ["baseUrl":BASE_API_URL, "sku":sku, "name":name, "category":category, "status":targetStatus, "unitPrice":unitPrice, "quantity":quantity, ... ])): Send request successfully
+
+10-12-2026T00:10:35 - [MESSAGE][INFO] - HAR: /Users/ganesha.ihya/git/katalon-rest-demo/Reports/20261210_001030/TS_API_And_Kafka_Suite/20261210_001032/requests/main/POST_Create_Object_3.har
+
+10-12-2026T00:10:35 - [MESSAGE][INFO] - cURL Command:
+curl \
+  --location \
+  --request POST \
+  --data '{"name":"Jahe Merah Segar","data":{"sku":"SKU-JAHE-003","category":"Herbs & Spices","status":"LOW_STOCK","unit_price":12000,"quantity":1,"unit":"250 Gram"}}' \
+  --header 'Content-Type: application/json' \
+  --header 'Accept: application/json' \
+  'http://localhost:8080/objects'
+
+10-12-2026T00:10:35 - [MESSAGE][PASSED] - Send request successfully
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - verifyResponseStatusCode(postResponse, 200): Verify response status code successfully
+
+10-12-2026T00:10:35 - [MESSAGE][PASSED] - Verify response status code successfully
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - itemId = getElementPropertyValue(postResponse, "id"): null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - getResponse = sendRequest(findTestObject("Object Repository/REST_API/GET_Object_By_Id", ["baseUrl":BASE_API_URL, "objectId":itemId, "sku":sku, "status":targetStatus, "category":URLEncoder.encode(category, "UTF-8"), ... ])): Send request successfully
+
+10-12-2026T00:10:35 - [MESSAGE][INFO] - HAR: /Users/ganesha.ihya/git/katalon-rest-demo/Reports/20261210_001030/TS_API_And_Kafka_Suite/20261210_001032/requests/main/GET_Object_By_Id_4.har
+
+10-12-2026T00:10:35 - [MESSAGE][INFO] - cURL Command:
+curl \
+  --location \
+  --header 'Accept: application/json' \
+  'http://localhost:8080/objects/b915a8d144f9?sku=SKU-JAHE-003&status=LOW_STOCK&category=Herbs%2B%2526%2BSpices&minPrice=12000&maxPrice=12000'
+
+10-12-2026T00:10:35 - [MESSAGE][PASSED] - Send request successfully
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - verifyResponseStatusCode(getResponse, 200): Verify response status code successfully
+
+10-12-2026T00:10:35 - [MESSAGE][PASSED] - Verify response status code successfully
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - verifyElementPropertyValue(getResponse, "data.status", targetStatus): Verify element property value successfully
+
+10-12-2026T00:10:35 - [MESSAGE][PASSED] - Verify element property value successfully
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - verifyElementPropertyValue(getResponse, "name", name): Verify element property value successfully
+
+10-12-2026T00:10:35 - [MESSAGE][PASSED] - Verify element property value successfully
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - deleteResponse = sendRequest(findTestObject("Object Repository/REST_API/DELETE_Object_By_Id", ["baseUrl":BASE_API_URL, "objectId":itemId])): Send request successfully
+
+10-12-2026T00:10:35 - [MESSAGE][INFO] - HAR: /Users/ganesha.ihya/git/katalon-rest-demo/Reports/20261210_001030/TS_API_And_Kafka_Suite/20261210_001032/requests/main/DELETE_Object_By_Id_5.har
+
+10-12-2026T00:10:35 - [MESSAGE][INFO] - cURL Command:
+curl \
+  --location \
+  --request DELETE \
+  --header 'Accept: application/json' \
+  'http://localhost:8080/objects/b915a8d144f9'
+
+10-12-2026T00:10:35 - [MESSAGE][PASSED] - Send request successfully
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - verifyResponseStatusCode(deleteResponse, 200): Verify response status code successfully
+
+10-12-2026T00:10:35 - [MESSAGE][PASSED] - Verify response status code successfully]]></system-out>
+         <system-err><![CDATA[]]></system-err>
+      </testcase>
+      <testcase name="Test Cases/TC03_REST_Check_By_Price_Range" time="0.129" classname="Test Cases/TC03_REST_Check_By_Price_Range" status="PASSED" tag="api,rest,price">
+         <system-out><![CDATA[10-12-2026T00:10:35 - [TEST_CASE][PASSED] - Test Cases/TC03_REST_Check_By_Price_Range: Test Cases/TC03_REST_Check_By_Price_Range
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - minPrice = 20000: null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - maxPrice = 35000: null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - groceryList = findTestData("Data Files/API_Test_Data"): null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - row = ((1..groceryList.getRowNumbers()).find({ -> ... })) ? (1..groceryList.getRowNumbers()).find({ -> ... }) : 0: null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - assert row > 0: null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - sku = groceryList.getValue("sku", row): null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - name = groceryList.getValue("name", row): null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - category = groceryList.getValue("category", row): null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - status = groceryList.getValue("status", row): null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - unitPrice = groceryList.getValue("unitPrice", row): null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - quantity = groceryList.getValue("quantity", row): null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - unit = groceryList.getValue("unit", row): null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - postResponse = sendRequest(findTestObject("Object Repository/REST_API/POST_Create_Object", ["baseUrl":BASE_API_URL, "sku":sku, "name":name, "category":category, "status":status, "unitPrice":unitPrice, "quantity":quantity, ... ])): Send request successfully
+
+10-12-2026T00:10:35 - [MESSAGE][INFO] - HAR: /Users/ganesha.ihya/git/katalon-rest-demo/Reports/20261210_001030/TS_API_And_Kafka_Suite/20261210_001032/requests/main/POST_Create_Object_6.har
+
+10-12-2026T00:10:35 - [MESSAGE][INFO] - cURL Command:
+curl \
+  --location \
+  --request POST \
+  --data '{"name":"Mangga Indramayu","data":{"sku":"SKU-MANGGA-002","category":"Fresh Fruit","status":"AVAILABLE","unit_price":28000,"quantity":1,"unit":"1 Kg"}}' \
+  --header 'Content-Type: application/json' \
+  --header 'Accept: application/json' \
+  'http://localhost:8080/objects'
+
+10-12-2026T00:10:35 - [MESSAGE][PASSED] - Send request successfully
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - verifyResponseStatusCode(postResponse, 200): Verify response status code successfully
+
+10-12-2026T00:10:35 - [MESSAGE][PASSED] - Verify response status code successfully
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - itemId = getElementPropertyValue(postResponse, "id"): null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - getResponse = sendRequest(findTestObject("Object Repository/REST_API/GET_Object_By_Id", ["baseUrl":BASE_API_URL, "objectId":itemId, "sku":sku, "status":status, "category":URLEncoder.encode(category, "UTF-8"), "minPrice":minPrice, ... ])): Send request successfully
+
+10-12-2026T00:10:35 - [MESSAGE][INFO] - HAR: /Users/ganesha.ihya/git/katalon-rest-demo/Reports/20261210_001030/TS_API_And_Kafka_Suite/20261210_001032/requests/main/GET_Object_By_Id_7.har
+
+10-12-2026T00:10:35 - [MESSAGE][INFO] - cURL Command:
+curl \
+  --location \
+  --header 'Accept: application/json' \
+  'http://localhost:8080/objects/d87ea5493ac9?sku=SKU-MANGGA-002&status=AVAILABLE&category=Fresh%2BFruit&minPrice=20000&maxPrice=35000'
+
+10-12-2026T00:10:35 - [MESSAGE][PASSED] - Send request successfully
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - verifyResponseStatusCode(getResponse, 200): Verify response status code successfully
+
+10-12-2026T00:10:35 - [MESSAGE][PASSED] - Verify response status code successfully
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - actualPrice = getElementPropertyValue(getResponse, "data.unit_price"): null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - assert actualPrice >= minPrice && actualPrice <= maxPrice: null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - deleteResponse = sendRequest(findTestObject("Object Repository/REST_API/DELETE_Object_By_Id", ["baseUrl":BASE_API_URL, "objectId":itemId])): Send request successfully
+
+10-12-2026T00:10:35 - [MESSAGE][INFO] - HAR: /Users/ganesha.ihya/git/katalon-rest-demo/Reports/20261210_001030/TS_API_And_Kafka_Suite/20261210_001032/requests/main/DELETE_Object_By_Id_8.har
+
+10-12-2026T00:10:35 - [MESSAGE][INFO] - cURL Command:
+curl \
+  --location \
+  --request DELETE \
+  --header 'Accept: application/json' \
+  'http://localhost:8080/objects/d87ea5493ac9'
+
+10-12-2026T00:10:35 - [MESSAGE][PASSED] - Send request successfully
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - verifyResponseStatusCode(deleteResponse, 200): Verify response status code successfully
+
+10-12-2026T00:10:35 - [MESSAGE][PASSED] - Verify response status code successfully]]></system-out>
+         <system-err><![CDATA[]]></system-err>
+      </testcase>
+      <testcase name="Test Cases/TC04_REST_Check_By_Category" time="0.096" classname="Test Cases/TC04_REST_Check_By_Category" status="PASSED" tag="api,rest,category">
+         <system-out><![CDATA[10-12-2026T00:10:35 - [TEST_CASE][PASSED] - Test Cases/TC04_REST_Check_By_Category: Test Cases/TC04_REST_Check_By_Category
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - targetCategory = "Fresh Fruit": null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - groceryList = findTestData("Data Files/API_Test_Data"): null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - row = ((1..groceryList.getRowNumbers()).find({ -> ... })) ? (1..groceryList.getRowNumbers()).find({ -> ... }) : 0: null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - assert row > 0: null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - sku = groceryList.getValue("sku", row): null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - name = groceryList.getValue("name", row): null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - status = groceryList.getValue("status", row): null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - unitPrice = groceryList.getValue("unitPrice", row): null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - quantity = groceryList.getValue("quantity", row): null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - unit = groceryList.getValue("unit", row): null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - postResponse = sendRequest(findTestObject("Object Repository/REST_API/POST_Create_Object", ["baseUrl":BASE_API_URL, "sku":sku, "name":name, "category":targetCategory, "status":status, "unitPrice":unitPrice, "quantity":quantity, ... ])): Send request successfully
+
+10-12-2026T00:10:35 - [MESSAGE][INFO] - HAR: /Users/ganesha.ihya/git/katalon-rest-demo/Reports/20261210_001030/TS_API_And_Kafka_Suite/20261210_001032/requests/main/POST_Create_Object_9.har
+
+10-12-2026T00:10:35 - [MESSAGE][INFO] - cURL Command:
+curl \
+  --location \
+  --request POST \
+  --data '{"name":"Mangga Indramayu","data":{"sku":"SKU-MANGGA-002","category":"Fresh Fruit","status":"AVAILABLE","unit_price":28000,"quantity":1,"unit":"1 Kg"}}' \
+  --header 'Content-Type: application/json' \
+  --header 'Accept: application/json' \
+  'http://localhost:8080/objects'
+
+10-12-2026T00:10:35 - [MESSAGE][PASSED] - Send request successfully
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - verifyResponseStatusCode(postResponse, 200): Verify response status code successfully
+
+10-12-2026T00:10:35 - [MESSAGE][PASSED] - Verify response status code successfully
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - itemId = getElementPropertyValue(postResponse, "id"): null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - getResponse = sendRequest(findTestObject("Object Repository/REST_API/GET_Object_By_Id", ["baseUrl":BASE_API_URL, "objectId":itemId, "sku":sku, "status":status, "category":URLEncoder.encode(targetCategory, "UTF-8"), ... ])): Send request successfully
+
+10-12-2026T00:10:35 - [MESSAGE][INFO] - HAR: /Users/ganesha.ihya/git/katalon-rest-demo/Reports/20261210_001030/TS_API_And_Kafka_Suite/20261210_001032/requests/main/GET_Object_By_Id_10.har
+
+10-12-2026T00:10:35 - [MESSAGE][INFO] - cURL Command:
+curl \
+  --location \
+  --header 'Accept: application/json' \
+  'http://localhost:8080/objects/0dbe0a5a6f55?sku=SKU-MANGGA-002&status=AVAILABLE&category=Fresh%2BFruit&minPrice=28000&maxPrice=28000'
+
+10-12-2026T00:10:35 - [MESSAGE][PASSED] - Send request successfully
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - verifyResponseStatusCode(getResponse, 200): Verify response status code successfully
+
+10-12-2026T00:10:35 - [MESSAGE][PASSED] - Verify response status code successfully
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - verifyElementPropertyValue(getResponse, "data.category", targetCategory): Verify element property value successfully
+
+10-12-2026T00:10:35 - [MESSAGE][PASSED] - Verify element property value successfully
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - verifyElementPropertyValue(getResponse, "name", name): Verify element property value successfully
+
+10-12-2026T00:10:35 - [MESSAGE][PASSED] - Verify element property value successfully
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - deleteResponse = sendRequest(findTestObject("Object Repository/REST_API/DELETE_Object_By_Id", ["baseUrl":BASE_API_URL, "objectId":itemId])): Send request successfully
+
+10-12-2026T00:10:35 - [MESSAGE][INFO] - HAR: /Users/ganesha.ihya/git/katalon-rest-demo/Reports/20261210_001030/TS_API_And_Kafka_Suite/20261210_001032/requests/main/DELETE_Ob..._By_Id_11.har
+
+10-12-2026T00:10:35 - [MESSAGE][INFO] - cURL Command:
+curl \
+  --location \
+  --request DELETE \
+  --header 'Accept: application/json' \
+  'http://localhost:8080/objects/0dbe0a5a6f55'
+
+10-12-2026T00:10:35 - [MESSAGE][PASSED] - Send request successfully
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - verifyResponseStatusCode(deleteResponse, 200): Verify response status code successfully
+
+10-12-2026T00:10:35 - [MESSAGE][PASSED] - Verify response status code successfully]]></system-out>
+         <system-err><![CDATA[]]></system-err>
+      </testcase>
+      <testcase name="Test Cases/TC05_Kafka_Consumer" time="16.133" classname="Test Cases/TC05_Kafka_Consumer" status="PASSED" tag="kafka,consumer,events">
+         <system-out><![CDATA[10-12-2026T00:10:35 - [TEST_CASE][PASSED] - Test Cases/TC05_Kafka_Consumer: Test Cases/TC05_Kafka_Consumer
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - expectedOrders = findTestData("Data Files/Kafka_Expected_Events"): null
+
+10-12-2026T00:10:35 - [TEST_STEP][PASSED] - com.grocery.kafka.KafkaConsumerHelper.verifyOrdersFromTestData(KAFKA_BOOTSTRAP_SERVERS, KAFKA_TOPIC, KAFKA_GROUP_ID, KAFKA_POLL_TIMEOUT_SEC, expectedOrders): Verified 3 grocery order events from 'grocery.orders.events'
+
+10-12-2026T00:10:36 - [MESSAGE][INFO] - Subscribed to topic 'grocery.orders.events' on localhost:9092 (group=katalon-qa-consumer-group-1796836236007)
+
+10-12-2026T00:10:39 - [MESSAGE][INFO] - Received offset=0 key=GRO-1001 value={"orderId":"GRO-1001","eventType":"CART_CHECKED_OUT","status":"PENDING","storeSection":"DAIRY_AND_EGGS","totalAmount":63500}
+
+10-12-2026T00:10:39 - [MESSAGE][INFO] - Received offset=1 key=GRO-1002 value={"orderId":"GRO-1002","eventType":"ORDER_PACKED","status":"READY_FOR_PICKUP","storeSection":"FRESH_FRUITS","totalAmount":56000}
+
+10-12-2026T00:10:39 - [MESSAGE][INFO] - Received offset=2 key=GRO-1003 value={"orderId":"GRO-1003","eventType":"ORDER_DELIVERED","status":"COMPLETED","storeSection":"HERBS_AND_SPICES","totalAmount":36500}
+
+10-12-2026T00:10:52 - [MESSAGE][PASSED] - Verified 3 grocery order events from 'grocery.orders.events']]></system-out>
+         <system-err><![CDATA[]]></system-err>
+      </testcase>
+      <system-out><![CDATA[10-12-2026T00:10:34 - [TEST_SUITE][PASSED] - TS_API_And_Kafka_Suite: null]]></system-out>
+      <system-err><![CDATA[]]></system-err>
+   </testsuite>
+</testsuites>

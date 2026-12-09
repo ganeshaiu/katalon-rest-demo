@@ -1,0 +1,92 @@
+Suite/Test/Step Name,Browser,Description,Tag,Start time,End time,Duration,Status
+TS_API_And_Kafka_Suite,,Runs all grocery REST API checks and the Kafka Consumer test.,,10-12-2026 00:10:34,10-12-2026 00:10:52,17.271s,PASSED
+,,,,,,,
+Test Cases/TC01_REST_Check_By_SKU,,Produce a grocery item and verify GET response by SKU,"api,rest,sku",10-12-2026 00:10:34,10-12-2026 00:10:35,0.688s,PASSED
+"targetSku = ""SKU-ULTRA-001""",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.003s,PASSED
+"groceryList = findTestData(""Data Files/API_Test_Data"")",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.007s,PASSED
+row = ((1..groceryList.getRowNumbers()).find({ -> ... })) ? (1..groceryList.getRowNumbers()).find({ -> ... }) : 0,,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.026s,PASSED
+assert row > 0,,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.001s,PASSED
+"name = groceryList.getValue(""name"", row)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.002s,PASSED
+"category = groceryList.getValue(""category"", row)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.001s,PASSED
+"status = groceryList.getValue(""status"", row)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.001s,PASSED
+"unitPrice = groceryList.getValue(""unitPrice"", row)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.003s,PASSED
+"quantity = groceryList.getValue(""quantity"", row)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.002s,PASSED
+"unit = groceryList.getValue(""unit"", row)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.002s,PASSED
+"postResponse = sendRequest(findTestObject(""Object Repository/REST_API/POST_Create_Object"", [""baseUrl"":BASE_API_URL, ""sku"":targetSku, ""name"":name, ""category"":category, ""status"":status, ""unitPrice"":unitPrice, ""quantity"":quantity, ... ]))",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.320s,PASSED
+"verifyResponseStatusCode(postResponse, 200)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.009s,PASSED
+"itemId = getElementPropertyValue(postResponse, ""id"")",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.032s,PASSED
+"getResponse = sendRequest(findTestObject(""Object Repository/REST_API/GET_Object_By_Id"", [""baseUrl"":BASE_API_URL, ""objectId"":itemId, ""sku"":targetSku, ""status"":status, ""category"":URLEncoder.encode(category, ""UTF-8""), ... ]))",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.025s,PASSED
+"verifyResponseStatusCode(getResponse, 200)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.002s,PASSED
+"verifyElementPropertyValue(getResponse, ""data.sku"", targetSku)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.016s,PASSED
+"verifyElementPropertyValue(getResponse, ""name"", name)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.012s,PASSED
+"deleteResponse = sendRequest(findTestObject(""Object Repository/REST_API/DELETE_Object_By_Id"", [""baseUrl"":BASE_API_URL, ""objectId"":itemId]))",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.009s,PASSED
+"verifyResponseStatusCode(deleteResponse, 200)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.002s,PASSED
+,,,,,,,
+Test Cases/TC02_REST_Check_By_Status,,Produce a grocery item and verify GET response by status,"api,rest,status",10-12-2026 00:10:35,10-12-2026 00:10:35,0.123s,PASSED
+"targetStatus = ""LOW_STOCK""",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.001s,PASSED
+"groceryList = findTestData(""Data Files/API_Test_Data"")",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.003s,PASSED
+row = ((1..groceryList.getRowNumbers()).find({ -> ... })) ? (1..groceryList.getRowNumbers()).find({ -> ... }) : 0,,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.002s,PASSED
+assert row > 0,,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.001s,PASSED
+"sku = groceryList.getValue(""sku"", row)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.001s,PASSED
+"name = groceryList.getValue(""name"", row)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.001s,PASSED
+"category = groceryList.getValue(""category"", row)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.001s,PASSED
+"unitPrice = groceryList.getValue(""unitPrice"", row)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.001s,PASSED
+"quantity = groceryList.getValue(""quantity"", row)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.001s,PASSED
+"unit = groceryList.getValue(""unit"", row)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.001s,PASSED
+"postResponse = sendRequest(findTestObject(""Object Repository/REST_API/POST_Create_Object"", [""baseUrl"":BASE_API_URL, ""sku"":sku, ""name"":name, ""category"":category, ""status"":targetStatus, ""unitPrice"":unitPrice, ""quantity"":quantity, ... ]))",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.010s,PASSED
+"verifyResponseStatusCode(postResponse, 200)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.003s,PASSED
+"itemId = getElementPropertyValue(postResponse, ""id"")",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.011s,PASSED
+"getResponse = sendRequest(findTestObject(""Object Repository/REST_API/GET_Object_By_Id"", [""baseUrl"":BASE_API_URL, ""objectId"":itemId, ""sku"":sku, ""status"":targetStatus, ""category"":URLEncoder.encode(category, ""UTF-8""), ... ]))",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.010s,PASSED
+"verifyResponseStatusCode(getResponse, 200)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.002s,PASSED
+"verifyElementPropertyValue(getResponse, ""data.status"", targetStatus)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.011s,PASSED
+"verifyElementPropertyValue(getResponse, ""name"", name)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.009s,PASSED
+"deleteResponse = sendRequest(findTestObject(""Object Repository/REST_API/DELETE_Object_By_Id"", [""baseUrl"":BASE_API_URL, ""objectId"":itemId]))",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.010s,PASSED
+"verifyResponseStatusCode(deleteResponse, 200)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.002s,PASSED
+,,,,,,,
+Test Cases/TC03_REST_Check_By_Price_Range,,Produce a grocery item and verify GET response by unit price range,"api,rest,price",10-12-2026 00:10:35,10-12-2026 00:10:35,0.129s,PASSED
+minPrice = 20000,,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.001s,PASSED
+maxPrice = 35000,,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.001s,PASSED
+"groceryList = findTestData(""Data Files/API_Test_Data"")",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.003s,PASSED
+row = ((1..groceryList.getRowNumbers()).find({ -> ... })) ? (1..groceryList.getRowNumbers()).find({ -> ... }) : 0,,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.003s,PASSED
+assert row > 0,,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.001s,PASSED
+"sku = groceryList.getValue(""sku"", row)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.001s,PASSED
+"name = groceryList.getValue(""name"", row)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.001s,PASSED
+"category = groceryList.getValue(""category"", row)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.000s,PASSED
+"status = groceryList.getValue(""status"", row)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.001s,PASSED
+"unitPrice = groceryList.getValue(""unitPrice"", row)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.001s,PASSED
+"quantity = groceryList.getValue(""quantity"", row)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.001s,PASSED
+"unit = groceryList.getValue(""unit"", row)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.000s,PASSED
+"postResponse = sendRequest(findTestObject(""Object Repository/REST_API/POST_Create_Object"", [""baseUrl"":BASE_API_URL, ""sku"":sku, ""name"":name, ""category"":category, ""status"":status, ""unitPrice"":unitPrice, ""quantity"":quantity, ... ]))",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.008s,PASSED
+"verifyResponseStatusCode(postResponse, 200)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.002s,PASSED
+"itemId = getElementPropertyValue(postResponse, ""id"")",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.010s,PASSED
+"getResponse = sendRequest(findTestObject(""Object Repository/REST_API/GET_Object_By_Id"", [""baseUrl"":BASE_API_URL, ""objectId"":itemId, ""sku"":sku, ""status"":status, ""category"":URLEncoder.encode(category, ""UTF-8""), ""minPrice"":minPrice, ... ]))",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.007s,PASSED
+"verifyResponseStatusCode(getResponse, 200)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.003s,PASSED
+"actualPrice = getElementPropertyValue(getResponse, ""data.unit_price"")",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.010s,PASSED
+assert actualPrice >= minPrice && actualPrice <= maxPrice,,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.000s,PASSED
+"deleteResponse = sendRequest(findTestObject(""Object Repository/REST_API/DELETE_Object_By_Id"", [""baseUrl"":BASE_API_URL, ""objectId"":itemId]))",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.007s,PASSED
+"verifyResponseStatusCode(deleteResponse, 200)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.002s,PASSED
+,,,,,,,
+Test Cases/TC04_REST_Check_By_Category,,Produce a grocery item and verify GET response by category,"api,rest,category",10-12-2026 00:10:35,10-12-2026 00:10:35,0.096s,PASSED
+"targetCategory = ""Fresh Fruit""",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.001s,PASSED
+"groceryList = findTestData(""Data Files/API_Test_Data"")",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.001s,PASSED
+row = ((1..groceryList.getRowNumbers()).find({ -> ... })) ? (1..groceryList.getRowNumbers()).find({ -> ... }) : 0,,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.002s,PASSED
+assert row > 0,,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.000s,PASSED
+"sku = groceryList.getValue(""sku"", row)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.000s,PASSED
+"name = groceryList.getValue(""name"", row)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.001s,PASSED
+"status = groceryList.getValue(""status"", row)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.000s,PASSED
+"unitPrice = groceryList.getValue(""unitPrice"", row)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.001s,PASSED
+"quantity = groceryList.getValue(""quantity"", row)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.000s,PASSED
+"unit = groceryList.getValue(""unit"", row)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.000s,PASSED
+"postResponse = sendRequest(findTestObject(""Object Repository/REST_API/POST_Create_Object"", [""baseUrl"":BASE_API_URL, ""sku"":sku, ""name"":name, ""category"":targetCategory, ""status"":status, ""unitPrice"":unitPrice, ""quantity"":quantity, ... ]))",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.008s,PASSED
+"verifyResponseStatusCode(postResponse, 200)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.002s,PASSED
+"itemId = getElementPropertyValue(postResponse, ""id"")",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.009s,PASSED
+"getResponse = sendRequest(findTestObject(""Object Repository/REST_API/GET_Object_By_Id"", [""baseUrl"":BASE_API_URL, ""objectId"":itemId, ""sku"":sku, ""status"":status, ""category"":URLEncoder.encode(targetCategory, ""UTF-8""), ... ]))",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.008s,PASSED
+"verifyResponseStatusCode(getResponse, 200)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.002s,PASSED
+"verifyElementPropertyValue(getResponse, ""data.category"", targetCategory)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.010s,PASSED
+"verifyElementPropertyValue(getResponse, ""name"", name)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.009s,PASSED
+"deleteResponse = sendRequest(findTestObject(""Object Repository/REST_API/DELETE_Object_By_Id"", [""baseUrl"":BASE_API_URL, ""objectId"":itemId]))",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.006s,PASSED
+"verifyResponseStatusCode(deleteResponse, 200)",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.001s,PASSED
+,,,,,,,
+Test Cases/TC05_Kafka_Consumer,,"Kafka Consumer test where Katalon subscribes to a Kafka topic, consumes order events, and verifies them against the dataset.","kafka,consumer,events",10-12-2026 00:10:35,10-12-2026 00:10:52,16.133s,PASSED
+"expectedOrders = findTestData(""Data Files/Kafka_Expected_Events"")",,,,10-12-2026 00:10:35,10-12-2026 00:10:35,0.002s,PASSED
+"com.grocery.kafka.KafkaConsumerHelper.verifyOrdersFromTestData(KAFKA_BOOTSTRAP_SERVERS, KAFKA_TOPIC, KAFKA_GROUP_ID, KAFKA_POLL_TIMEOUT_SEC, expectedOrders)",,,,10-12-2026 00:10:35,10-12-2026 00:10:52,16.106s,PASSED
