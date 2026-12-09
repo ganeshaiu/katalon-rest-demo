@@ -1,7 +1,7 @@
 services:
   kafka:
     image: apache/kafka:3.7.1
-    container_name: katalon-demo-kafka
+    container_name: grocery-kafka
     ports:
       - "9092:9092"
     environment:

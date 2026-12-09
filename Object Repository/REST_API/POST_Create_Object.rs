@@ -55,7 +55,7 @@
    <variables>
       <defaultValue>'SKU-ULTRA-001'</defaultValue>
       <description></description>
-      <id>1b930c66-8bb6-4e2e-bdbe-b00000000007</id>
+      <id>9e42c1a8-3f1d-4c8b-9a22-6c71e84d20f9</id>
       <masked>false</masked>
       <name>sku</name>
    </variables>
