@@ -1,6 +1,7 @@
 # Katalon Studio generated artifacts
 bin/
 Libs/
+Reports/
 output/
 build/
 .gradle/
