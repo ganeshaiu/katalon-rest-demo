@@ -1,0 +1,19 @@
+# Katalon Studio generated artifacts
+bin/
+Libs/
+Reports/
+output/
+build/
+.gradle/
+.classpath
+.settings/
+*.log
+*.class
+
+# Drivers downloaded via Gradle (keep Drivers/.gitkeep if needed)
+Drivers/*.jar
+
+# OS / IDE files
+.DS_Store
+.idea/
+*.iml

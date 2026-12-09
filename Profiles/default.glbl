@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalVariableEntities>
+   <description></description>
+   <name>default</name>
+   <tag></tag>
+   <defaultProfile>true</defaultProfile>
+   <GlobalVariableEntity>
+      <description>Base URL for RESTful API Producer/Consumer tests</description>
+      <initValue>'http://localhost:8080'</initValue>
+      <name>BASE_API_URL</name>
+   </GlobalVariableEntity>
+   <GlobalVariableEntity>
+      <description>Kafka bootstrap servers</description>
+      <initValue>'localhost:9092'</initValue>
+      <name>KAFKA_BOOTSTRAP_SERVERS</name>
+   </GlobalVariableEntity>
+   <GlobalVariableEntity>
+      <description>Kafka topic to consume events from</description>
+      <initValue>'grocery.orders.events'</initValue>
+      <name>KAFKA_TOPIC</name>
+   </GlobalVariableEntity>
+   <GlobalVariableEntity>
+      <description>Kafka consumer group ID</description>
+      <initValue>'katalon-qa-consumer-group'</initValue>
+      <name>KAFKA_GROUP_ID</name>
+   </GlobalVariableEntity>
+   <GlobalVariableEntity>
+      <description>Maximum seconds to wait while polling Kafka messages</description>
+      <initValue>15</initValue>
+      <name>KAFKA_POLL_TIMEOUT_SEC</name>
+   </GlobalVariableEntity>
+</GlobalVariableEntities>

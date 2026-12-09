@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Produce a grocery item and verify GET response by category</description>
+   <name>TC04_REST_Check_By_Category</name>
+   <tag>api,rest,category</tag>
+   <comment></comment>
+   <testCaseGuid>a987657a-8fe4-4a42-a022-a09e351fac89</testCaseGuid>
+</TestCaseEntity>

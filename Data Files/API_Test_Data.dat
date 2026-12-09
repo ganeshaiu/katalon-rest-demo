@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DataFileEntity>
+   <description>Dataset for REST API Producer and Consumer test</description>
+   <name>API_Test_Data</name>
+   <tag></tag>
+   <containsHeaders>true</containsHeaders>
+   <csvSeperator>COMMA</csvSeperator>
+   <dataFileGUID>7d9c8e2d-7690-499d-a616-4d04c26fc5a5</dataFileGUID>
+   <dataSourceUrl>Data Files/api_test_data.csv</dataSourceUrl>
+   <driver>CSV</driver>
+   <isInternalPath>true</isInternalPath>
+   <sheetName></sheetName>
+</DataFileEntity>

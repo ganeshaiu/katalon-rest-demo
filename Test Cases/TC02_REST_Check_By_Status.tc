@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Produce a grocery item and verify GET response by status</description>
+   <name>TC02_REST_Check_By_Status</name>
+   <tag>api,rest,status</tag>
+   <comment></comment>
+   <testCaseGuid>be7b72f1-05dd-445b-a682-bff0a89e1244</testCaseGuid>
+</TestCaseEntity>

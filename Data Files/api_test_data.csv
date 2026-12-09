@@ -1,0 +1,5 @@
+sku,name,category,status,unitPrice,quantity,unit
+SKU-ULTRA-001,Susu Ultra UHT Full Cream,Dairy,AVAILABLE,19500,2,1 Liter
+SKU-MANGGA-002,Mangga Indramayu,Fresh Fruit,AVAILABLE,28000,1,1 Kg
+SKU-JAHE-003,Jahe Merah Segar,Herbs & Spices,LOW_STOCK,12000,1,250 Gram
+SKU-KEJU-004,Keju Kraft Cheddar,Dairy,AVAILABLE,24500,1,160 Gram

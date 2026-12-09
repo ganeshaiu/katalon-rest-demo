@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DataFileEntity>
+   <description>Expected order events dataset for Kafka Consumer verification</description>
+   <name>Kafka_Expected_Events</name>
+   <tag></tag>
+   <containsHeaders>true</containsHeaders>
+   <csvSeperator>COMMA</csvSeperator>
+   <dataFileGUID>19d59472-ae2f-44ca-8494-eb583313d281</dataFileGUID>
+   <dataSourceUrl>Data Files/kafka_expected_events.csv</dataSourceUrl>
+   <driver>CSV</driver>
+   <isInternalPath>true</isInternalPath>
+   <sheetName></sheetName>
+</DataFileEntity>

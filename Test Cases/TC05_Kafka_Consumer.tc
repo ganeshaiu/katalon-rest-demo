@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Kafka Consumer test where Katalon subscribes to a Kafka topic, consumes order events, and verifies them against the dataset.</description>
+   <name>TC05_Kafka_Consumer</name>
+   <tag>kafka,consumer,events</tag>
+   <comment></comment>
+   <testCaseGuid>d25f7943-754f-4088-b9d4-fa7b3742ff4c</testCaseGuid>
+</TestCaseEntity>

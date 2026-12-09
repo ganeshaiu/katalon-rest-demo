@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description>Produce a grocery item and verify GET response by unit price range</description>
+   <name>TC03_REST_Check_By_Price_Range</name>
+   <tag>api,rest,price</tag>
+   <comment></comment>
+   <testCaseGuid>e4d9d909-0980-4727-ac69-ed5de73e5915</testCaseGuid>
+</TestCaseEntity>
