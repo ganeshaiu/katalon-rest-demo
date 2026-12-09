@@ -14,13 +14,18 @@ Katalon Studio project covering:
    gradle katalonCopyDependencies
    ```
 
-2. Start the local mock REST API and Kafka, then seed sample grocery events:
+2. Start the local mock REST API (listens on `http://localhost:8080`):
    ```bash
-   python3 mock-api/server.py &
+   python3 mock-api/server.py
+   ```
+   Leave this terminal open while running tests (press `Ctrl+C` to stop it, or run with `&` in the background and stop with `pkill -f mock-api/server.py`).
+
+3. Start Kafka and seed sample grocery events:
+   ```bash
    docker compose up -d
    ```
 
-3. Run the suite in Katalon Studio (`Test Suites/TS_API_And_Kafka_Suite`) or via CLI:
+4. Run the suite in Katalon Studio (`Test Suites/TS_API_And_Kafka_Suite`) or via CLI:
    ```bash
    katalonc -noSplash -runMode=console -projectPath="$(pwd)" -retry=0 -testSuitePath="Test Suites/TS_API_And_Kafka_Suite" -executionProfile="default"
    ```
